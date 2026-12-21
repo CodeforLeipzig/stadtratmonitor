@@ -8,8 +8,8 @@ gem 'rails-i18n'
 # database and search index
 gem 'opensearch-ruby', '~> 2.0'
 gem 'opensearch-dsl'
-gem 'opensearch-model', '~> 2.0'
-gem 'opensearch-rails', '~> 2.0'
+gem 'opensearch-model', github: 'compliance-innovations/opensearch-rails', branch: 'main'
+gem 'opensearch-rails', github: 'compliance-innovations/opensearch-rails', branch: 'main'
 gem 'sqlite3'
 
 # pagination

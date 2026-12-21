@@ -21,7 +21,7 @@ jobs:
     - name: Log in to package registry
       uses: docker/login-action@v1
       with:
-        registry: https://code.cozy.town/
+        registry: https://localhost:5000/
         username: ${{ secrets.REGISTRY_USERNAME }}
         password: ${{ secrets.REGISTRY_TOKEN }}
 
@@ -31,7 +31,7 @@ jobs:
         context: .
         file: ./container/base/Dockerfile
         push: true
-        tags: code.cozy.town/codeforleipzig/stadtratmonitor/base:latest
+        tags: localhost:5000/stadtratmonitor/base:latest
 
     - name: Build and push Deploy image
       uses: docker/build-push-action@v2
@@ -39,7 +39,7 @@ jobs:
         context: .
         file: ./container/deploy/Dockerfile
         push: true
-        tags: code.cozy.town/codeforleipzig/stadtratmonitor/deploy:latest
+        tags: localhost:5000/stadtratmonitor/deploy:latest
 
     - name: Build and push Develop image
       uses: docker/build-push-action@v2
@@ -47,7 +47,7 @@ jobs:
         context: .
         file: ./container/develop/Dockerfile
         push: true
-        tags: code.cozy.town/codeforleipzig/stadtratmonitor/develop:latest
+        tags: localhost:5000/stadtratmonitor/develop:latest
 
     - name: Build and push Test image
       uses: docker/build-push-action@v2
@@ -55,4 +55,4 @@ jobs:
         context: .
         file: ./container/test/Dockerfile
         push: true
-        tags: code.cozy.town/codeforleipzig/stadtratmonitor/test:latest
+        tags: localhost:5000/stadtratmonitor/test:latest

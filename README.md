@@ -59,17 +59,78 @@ docker.
 7. Open [localhost:3000](http://localhost:3000)
 
 ### Using Container (Docker/Podman/…)
+
+#### Prerequisites
 1. [Install Yarn](https://classic.yarnpkg.com/lang/en/docs/install/#debian-stable)
-2. Build the application: `yarn && yarn build && yarn build:css`
-3. [Install Docker and Docker Compose](https://docs.docker.com/compose/install/)
-4. Start the application: `docker-compose up`
-5. Initialize the database: `docker exec stadtratmonitor-web sh -c "rake db:setup && rake import_papers && rake index:rebuild"`
-6. Open [localhost:3000](http://localhost:3000)
+2. [Install Docker and Docker Compose](https://docs.docker.com/compose/install/)
+3. Start a local Docker registry on `localhost:5000`:
+   ```bash
+   docker run -d -p 5000:5000 --name registry registry:2
+   ```
+
+#### Building container images
+The project uses a local registry at `localhost:5000/stadtratmonitor/` for container images.
+There are four images:
+
+| Image | Purpose |
+|-------|---------|
+| `base` | Ruby 3.4 + bundler + node, no app code |
+| `develop` | Base + development gems, hot-reload |
+| `deploy` | Base + production gems, runs as `srm` user |
+| `test` | Base + test gems |
+
+Build and push all images:
+```bash
+# Build base image first (others depend on it)
+docker build -f container/base/Dockerfile -t localhost:5000/stadtratmonitor/base:latest .
+docker push localhost:5000/stadtratmonitor/base:latest
+
+# Then build the others
+docker build -f container/develop/Dockerfile -t localhost:5000/stadtratmonitor/develop:latest .
+docker push localhost:5000/stadtratmonitor/develop:latest
+
+docker build -f container/deploy/Dockerfile -t localhost:5000/stadtratmonitor/deploy:latest .
+docker push localhost:5000/stadtratmonitor/deploy:latest
+
+docker build -f container/test/Dockerfile -t localhost:5000/stadtratmonitor/test:latest .
+docker push localhost:5000/stadtratmonitor/test:latest
+```
+
+#### Running the application
+1. Build frontend assets: `yarn && yarn build && yarn build:css`
+2. Start the application: `docker-compose up -d`
+3. Initialize the database: `docker exec stadtratmonitor-web sh -c "rake db:setup && rake import_papers && rake index:rebuild"`
+4. Open [localhost:3000](http://localhost:3000)
+
+#### Services
+| Service | URL | Description |
+|---------|-----|-------------|
+| Web app | http://localhost:3000 | Rails application |
+| OpenSearch | http://localhost:9215 | Search engine |
+| OpenSearch Dashboards | http://localhost:5601 | OpenSearch UI |
 
 ### Importing data via Allris Scraper (optional)
 1. You can use [our Allris Scraper](https://github.com/CodeforLeipzig/allris-scraper) to download the papers (resp. their links) from the [OPARL](https://oparl.org/) API, this will produce an input.json file
 2. Put this input.json to a public web server and set the URL to this file then in:
    `app/controllers/import_controller.rb` and `lib/tasks/import_papers.rake`
+
+### Importing old Elasticsearch dumps
+If you have old Elasticsearch dump files (NDJSON format), use the provided conversion script:
+
+```bash
+# Convert the dump to the app's input.json format
+ruby convert_dump.rb dump/srm_development_papers.json > converted_input.json
+
+# Import into the running app
+ docker cp converted_input.json stadtratmonitor-web:/app/converted_input.json
+docker exec stadtratmonitor-web sh -c "cd /app && bundle exec rails runner 'Paper.import_from_json(File.read(\"converted_input.json\"))'"
+docker exec stadtratmonitor-web sh -c "cd /app && bundle exec rake index:rebuild"
+```
+
+Or use the all-in-one script:
+```bash
+./setup_and_import.sh
+```
 
 ### Running tests
 Assuming docker and docker-compose is installed:

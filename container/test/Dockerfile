@@ -2,7 +2,7 @@
 # ~~~ TEST IMAGE ~~~
 # ~~~~~~~~~~~~~~~~~~~~~
 
-FROM code.cozy.town/codeforleipzig/stadtratmonitor/base:latest
+FROM localhost:5000/stadtratmonitor/base:latest
 
 RUN bundle config without reset_dummy_group
 RUN bundle install --prefer-local
