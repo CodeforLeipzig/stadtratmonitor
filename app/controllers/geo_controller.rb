@@ -2,6 +2,6 @@
 
 class GeoController < ApplicationController
   def index
-    render action: 'index', layout: false
+    render action: 'index'
   end
 end
