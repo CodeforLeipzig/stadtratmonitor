@@ -5,8 +5,8 @@ require 'json'
 require 'parseable_date_validator'
 
 class Paper < ActiveRecord::Base
-  include Opensearch::Model
-  include Opensearch::Model::Callbacks
+  include OpenSearch::Model
+  include OpenSearch::Model::Callbacks
 
   validates :name,         presence: true, length: { maximum: 1000 }
   validates :url,          presence: true,

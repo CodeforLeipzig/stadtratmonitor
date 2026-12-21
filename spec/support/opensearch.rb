@@ -3,6 +3,6 @@
 RSpec.configure do |config|
   config.before :each, opensearch: true do
     Paper.__opensearch__.create_index!(force: true)
-    Opensearch::Model.client.cluster.health wait_for_status: 'yellow'
+    OpenSearch::Model.client.cluster.health wait_for_status: 'yellow'
   end
 end

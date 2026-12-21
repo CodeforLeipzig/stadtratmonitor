@@ -2,3 +2,6 @@
 network.host: 0
 
 discovery.type: single-node
+
+# Disable security plugin for local dev (no TLS certificates configured)
+plugins.security.disabled: true

@@ -1,4 +1,3 @@
-version: "3.7"
 services:
   web:
     image: localhost:5000/stadtratmonitor/develop:latest
@@ -8,7 +7,8 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
     environment:
-      - OPENSEARCH_URL=${OPENSEARCH_URL:-http://opensearch:9200}
+      # In-container URL; .env OPENSEARCH_URL (localhost:9215) is for host access only
+      - OPENSEARCH_URL=http://opensearch:9200
       - APPLICATION_HOST=${APPLICATION_HOST:-localhost}
       - SHARED_IMPORT_SECRET=$SHARED_IMPORT_SECRET
     networks:
