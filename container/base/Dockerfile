@@ -2,7 +2,7 @@
 # ~~~ BASE IMAGE ~~~
 # ~~~~~~~~~~~~~~~~~~
 
-FROM docker.io/ruby:3.2.2-alpine3.17
+FROM docker.io/ruby:3.4.1-alpine3.20
 
 RUN apk update && apk add \
     build-base \

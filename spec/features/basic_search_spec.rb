@@ -3,10 +3,10 @@
 require 'rails_helper'
 require 'pp'
 
-RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
+RSpec.feature 'Basic search', type: :feature, opensearch: true do
   before(:each) do
     @papers = FactoryBot.create_list(:paper, 11)
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
   end
 
   scenario 'It displays the search form' do
@@ -65,7 +65,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
 
   scenario 'Finds papers by name' do
     paper = FactoryBot.create(:paper, name: 'Opendata als default')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'Opendata' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)
@@ -80,7 +80,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
     paper = FactoryBot.create(:paper,
                               name: 'Opendata als default',
                               content: 'Alle Verwaltungsdokumente werden als Opendata veröffentlicht')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'Verwaltungsdokumente' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)
@@ -96,7 +96,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
                                            name: 'Opendata als default', reference: 'VI-0815')
     new_paper = FactoryBot.create(:paper, published_at: '2016-12-23T12:00:00',
                                           name: 'Opendata als optional', reference: 'VI-0815-ÄA-01')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'default' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)
@@ -119,7 +119,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
                                            name: 'Opendata als optional', reference: 'VI-0815-ÄA-02')
     new_paper2 = FactoryBot.create(:paper, published_at: '2016-12-23T12:00:00',
                                            name: 'Opendata als optional', reference: 'VI-0815-ÄA-01')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'default' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)
@@ -140,7 +140,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
                                            name: 'Opendata als optional', reference: 'VI-0815-NF-01')
     new_paper2 = FactoryBot.create(:paper, published_at: '2016-12-23T12:00:00',
                                            name: 'Opendata als nicht optional', reference: '-0815-NF-01-ÄA-01')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'default' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)
@@ -156,7 +156,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
 
   scenario "Finds 'Testen' with search 'Test'" do
     paper = FactoryBot.create(:paper, name: 'Testen')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'Test' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)
@@ -165,7 +165,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
 
   scenario "Finds 'Test' with search 'Testen'" do
     paper = FactoryBot.create(:paper, name: 'Test')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'Testen' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)
@@ -174,7 +174,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
 
   scenario "Finds 'Fahrräderverleih' with search 'Fahrrad'" do
     paper = FactoryBot.create(:paper, name: 'Fahrräderverleih')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'Fahrrad' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)
@@ -183,7 +183,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
 
   scenario "Finds 'Fahrräderverleih' with search 'Fahrräder'" do
     paper = FactoryBot.create(:paper, name: 'Fahrräderverleih')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'Fahrräder' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)
@@ -192,7 +192,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
 
   scenario "Finds 'Fahrräderverleih' with search 'Verleih'" do
     paper = FactoryBot.create(:paper, name: 'Fahrräderverleih')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'Verleih' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)
@@ -201,7 +201,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
 
   scenario "Finds 'Fahrräderverleih' with search 'Autoverleih'" do
     paper = FactoryBot.create(:paper, name: 'Fahrräderverleih')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'Autoverleih' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)
@@ -210,7 +210,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
 
   scenario "Finds no 'Fahrrad' with search 'Rad'" do
     FactoryBot.create(:paper, name: 'Fahrrad')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'Rad' }
     expect(page).to have_content('0 Dokumente in der Datenbank')
   end
@@ -220,7 +220,7 @@ RSpec.feature 'Basic search', type: :feature, elasticsearch: true do
                                            name: 'Opendata als default', reference: 'VI-00768/14')
     new_paper = FactoryBot.create(:paper, published_at: '2016-12-23T12:00:00',
                                           name: 'Opendata als optional', reference: 'VI-00768/14-ÄA-01')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
     visit search_path body: 'leipzig', paper_search: { query: 'default' }
     expect(page).to have_content('1 Dokument in der Datenbank')
     result_entry = page.find('li.search-result', match: :first)

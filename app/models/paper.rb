@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
-require 'elasticsearch/model'
+require 'opensearch/model'
 require 'json'
 require 'parseable_date_validator'
 
 class Paper < ActiveRecord::Base
-  include Elasticsearch::Model
-  include Elasticsearch::Model::Callbacks
+  include Opensearch::Model
+  include Opensearch::Model::Callbacks
 
   validates :name,         presence: true, length: { maximum: 1000 }
   validates :url,          presence: true,
@@ -102,16 +102,16 @@ class Paper < ActiveRecord::Base
     end
 
     # use DSL to define search queries
-    # see https://github.com/elastic/elasticsearch-ruby/tree/master/elasticsearch-dsl
-    # and https://github.com/elastic/elasticsearch-rails/tree/master/elasticsearch-rails/lib/rails/templates
+    # see https://github.com/opensearch-project/opensearch-ruby/tree/main/opensearch-dsl
+    # and https://github.com/opensearch-project/opensearch-ruby/tree/main/opensearch-rails
     def search(search_definition)
       Rails.logger.debug "Query: #{search_definition.to_json}"
-      __elasticsearch__.search(search_definition)
+      __opensearch__.search(search_definition)
     end
 
     def reset_index!
-      __elasticsearch__.create_index! force: true
-      all.each { |p| p.__elasticsearch__.index_document }
+      __opensearch__.create_index! force: true
+      all.each { |p| p.__opensearch__.index_document }
     end
   end
 end

@@ -1,4 +1,4 @@
-li
+li.page-item{class="#{'disabled' if current_page.first?}"}
   = link_to_unless(current_page.first?,
                    raw(t 'views.pagination.previous'),
-                   url, :rel => 'prev', :remote => remote)
+                   url, class: 'page-link', rel: 'prev')

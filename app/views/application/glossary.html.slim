@@ -2,57 +2,58 @@ doctype html
 html
   head
     title Stadtratmonitor Leipzig - Glossar
-    = stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track' => true
+    = stylesheet_link_tag "application", "data-turbo-track": "reload"
+    = javascript_include_tag "application", "data-turbo-track": "reload", defer: true
     = csrf_meta_tags
 
   body
-    .row
-      .small-12.columns
-        .clearfix
-        h3#title = 'Glossar'
-        p
-          | Die folgenden Erläuterungen wurden besten Wissens und Gewissens nach Studium des ursprünglichen Ratsinformationssystems 
-            erstellt und erheben keinen Anspruch auf Vollständigkeit und Richtigkeit. Für tiefergehende Informationen sei auf
-            die <a href="https://revosax.sachsen.de/vorschrift_gesamt/2754.html">Sächsische Gemeindeordnung (SächsGemO)</a>,
-            dort insbesondere auf die <a href="https://revosax.sachsen.de/vorschrift_gesamt/2754.html#t_III">Verfassung und Verwaltung der Gemeinde</a>, 
-            sowie auf die <a href="http://docplayer.org/66416981-Allgemeine-verwaltung-1-4-geschaeftsordnung-fuer-die-ratsversammlung-stadtrat-der-stadt-leipzig-und-ihre-ausschuesse.html">
-            Geschäftsordnung für die Ratsversammlung (Stadtrat) der Stadt Leipzig und ihre Ausschüsse</a> verwiesen.
-        h5#process = 'Ablauf'
-        p
-          | Neue (Beschluss-)Vorlagen werden zunächst im Vorfeld der Ratsversammlung von den einzelnen Fraktionen in nicht-öffentlichen 
-            Fraktionssitzungen besprochen, so dass in der Ratsversammlung bereits klar ist, ob die Vorlage dann direkt debattiert wird
-            (1. Lesung) oder direkt an die zuständigen beratenden Gremien verwiesen werden, wo sie in nicht-öffentlichen Sitzungen vorberaten werden. 
-            Der 2. und 3. Lesung liegen dann die Beschlussempfehlungen der beratenden Gremien, z.B. der jeweiligen Fachausschüsse, zu Grunde.
-            Stadträte, Fraktionen und Verwaltungsorgane können zu dem Änderungsanträge zu der bestehenden Vorlage gestellt werden, über deren
-            Annahme / Einarbeitung wiederum abgestimmt werden kann. Auch eine Neufassung der ursprünglichen Vorlage ist möglich, wenn die 
-            Änderungen zu grundlegend sind. Die Verwaltung selbst, falls von der Vorlage direkt betroffen, kann ihrerseits einen so genannten
-            Verwaltungsstandpunkt abgeben, der dann in die weitere Beratung einfließen kann oder gar als neue Beschlussvorlage übernommen werden kann.
-        h5#items = 'Elemente'
-        ul 
-          li <b>Vorlage</b>
-          ul
-              li <b>Beschlussvorlage:</b> Problemstellung mit Entwurf eines Lösungsvorschlags, über den in einem Gremium, z.B. der Ratsversammlung, abgestimmt werden soll
-              ul
-                li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009094&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009094&refresh=false</a>
-              li <b>Antrag:</b> konkreter Auftrag an die Verwaltung, über dessen Annahme in der Ratsversammlung abgestimmt werden soll
-              ul
-                li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1007392&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1007392</a>
-              li <b>Anfrage:</b> Frage einer Fraktion oder einzelner Stadträte an die Verwaltung, die entweder mündlich in der Ratssitzung oder schriftlich beantwortet wird
-              ul
-                li <b>Beispiel: </b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009259&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009259</a>
-                li <b>Einwohneranfrage:</b> Fragen von Leipziger Bürger an der Verwaltung. Wie solche gestellt werden können, ist 
-                <a href="https://www.leipzig.de/buergerservice-und-verwaltung/buergerbeteiligung-und-einflussnahme/einwohneranfrage/">hier</a> beschrieben.
+    .container.mt-4
+      .row
+        .col-12
+          h3#title = 'Glossar'
+          p
+            | Die folgenden Erläuterungen wurden besten Wissens und Gewissens nach Studium des ursprünglichen Ratsinformationssystems 
+              erstellt und erheben keinen Anspruch auf Vollständigkeit und Richtigkeit. Für tiefergehende Informationen sei auf
+              die <a href="https://revosax.sachsen.de/vorschrift_gesamt/2754.html">Sächsische Gemeindeordnung (SächsGemO)</a>,
+              dort insbesondere auf die <a href="https://revosax.sachsen.de/vorschrift_gesamt/2754.html#t_III">Verfassung und Verwaltung der Gemeinde</a>, 
+              sowie auf die <a href="http://docplayer.org/66416981-Allgemeine-verwaltung-1-4-geschaeftsordnung-fuer-die-ratsversammlung-stadtrat-der-stadt-leipzig-und-ihre-ausschuesse.html">
+              Geschäftsordnung für die Ratsversammlung (Stadtrat) der Stadt Leipzig und ihre Ausschüsse</a> verwiesen.
+          h5#process = 'Ablauf'
+          p
+            | Neue (Beschluss-)Vorlagen werden zunächst im Vorfeld der Ratsversammlung von den einzelnen Fraktionen in nicht-öffentlichen 
+              Fraktionssitzungen besprochen, so dass in der Ratsversammlung bereits klar ist, ob die Vorlage dann direkt debattiert wird
+              (1. Lesung) oder direkt an die zuständigen beratenden Gremien verwiesen werden, wo sie in nicht-öffentlichen Sitzungen vorberaten werden. 
+              Der 2. und 3. Lesung liegen dann die Beschlussempfehlungen der beratenden Gremien, z.B. der jeweiligen Fachausschüsse, zu Grunde.
+              Stadträte, Fraktionen und Verwaltungsorgane können zu dem Änderungsanträge zu der bestehenden Vorlage gestellt werden, über deren
+              Annahme / Einarbeitung wiederum abgestimmt werden kann. Auch eine Neufassung der ursprünglichen Vorlage ist möglich, wenn die 
+              Änderungen zu grundlegend sind. Die Verwaltung selbst, falls von der Vorlage direkt betroffen, kann ihrerseits einen so genannten
+              Verwaltungsstandpunkt abgeben, der dann in die weitere Beratung einfließen kann oder gar als neue Beschlussvorlage übernommen werden kann.
+          h5#items = 'Elemente'
+          ul 
+            li <b>Vorlage</b>
+            ul
+                li <b>Beschlussvorlage:</b> Problemstellung mit Entwurf eines Lösungsvorschlags, über den in einem Gremium, z.B. der Ratsversammlung, abgestimmt werden soll
                 ul
-                  li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009373&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009373</a>
-                li <b>schriftliche Antwort zur Anfrage:</b> die Reaktion auf die Anfrage zum Nachlesen (mündliche Antworten werden nicht dokumentiert)
+                  li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009094&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009094&refresh=false</a>
+                li <b>Antrag:</b> konkreter Auftrag an die Verwaltung, über dessen Annahme in der Ratsversammlung abgestimmt werden soll
                 ul
-                  li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009309&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009309</a>
-              li <b>Wichtige Angelegenheit:</b> Beschlussvorlage, die, aus Sicht des Einreichers, mit hoher Priorität zu bearbeiten ist, da sonst bei Verzug mit Nachteilen zu rechnen ist
-              ul
-                li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1004172&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1004172</a>
-              li <b>Wichtige Angelegenheit:</b> Beschlussvorlage, die, aus Sicht des Einreichers, mit höherer Priorität zu bearbeiten ist, da sonst bei Verzug mit Nachteilen zu rechnen ist
-              ul
-                li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1004172&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1004172</a>
+                  li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1007392&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1007392</a>
+                li <b>Anfrage:</b> Frage einer Fraktion oder einzelner Stadträte an die Verwaltung, die entweder mündlich in der Ratssitzung oder schriftlich beantwortet wird
+                ul
+                  li <b>Beispiel: </b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009259&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009259</a>
+                  li <b>Einwohneranfrage:</b> Fragen von Leipziger Bürger an der Verwaltung. Wie solche gestellt werden können, ist 
+                  <a href="https://www.leipzig.de/buergerservice-und-verwaltung/buergerbeteiligung-und-einflussnahme/einwohneranfrage/">hier</a> beschrieben.
+                  ul
+                    li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009373&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009373</a>
+                  li <b>schriftliche Antwort zur Anfrage:</b> die Reaktion auf die Anfrage zum Nachlesen (mündliche Antworten werden nicht dokumentiert)
+                  ul
+                    li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009309&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1009309</a>
+            li <b>Wichtige Angelegenheit:</b> Beschlussvorlage, die, aus Sicht des Einreichers, mit hoher Priorität zu bearbeiten ist, da sonst bei Verzug mit Nachteilen zu rechnen ist
+            ul
+              li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1004172&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1004172</a>
+            li <b>Wichtige Angelegenheit:</b> Beschlussvorlage, die, aus Sicht des Einreichers, mit höherer Priorität zu bearbeiten ist, da sonst bei Verzug mit Nachteilen zu rechnen ist
+            ul
+              li <b>Beispiel:</b> <a href="https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1004172&refresh=false">https://ratsinformation.leipzig.de/allris_leipzig_public/vo020?VOLFDNR=1004172</a>
           li <b>Reaktionen</b>
           ul
             li <b>Verwaltungsstandpunkt:</b> Stellungnahme der Verwaltung bezüglich einer Beschlussvorlage, einer Anfrage oder eines Antrags, die eine Empfehlung hinsichtlich der weiteren Bearbeitung abgibt:

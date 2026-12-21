@@ -1,0 +1,4 @@
+# OpenSearch configuration
+network.host: 0
+
+discovery.type: single-node

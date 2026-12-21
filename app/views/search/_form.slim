@@ -1,15 +1,17 @@
 = form_for @search_definition, url: search_path, method: :get do |f|
-  = f.text_field :query, placeholder: 'Suche…', autofocus: true
+  = f.text_field :query, placeholder: 'Suche…', autofocus: true, class: 'form-control mb-3'
   fieldset
     legend Ergebnisse filtern
     .row
-      .small-4.columns
+      .col-md-4.mb-3
         = filter_select(f, "paper_type", "Typ", @paper_type_facets, @search_definition.paper_type)
-      .small-4.columns
+      .col-md-4.mb-3
         = filter_select(f, "originator", "Einreicher", @originator_facets, @search_definition.originator)
-      .small-4.columns.end
-        label Sortierung
-        = f.radio_button :sort_by, :date, onchange: "this.form.submit();"
-        label for="sort_by_date" Nach Datum
-        = f.radio_button :sort_by, :score, onchange: "this.form.submit();"
-        label for="sort_by_score" Nach Relevanz
+      .col-md-4.mb-3
+        label.f.form-label Sortierung
+        .form-check
+          = f.radio_button :sort_by, :date, onchange: "this.form.submit();", class: 'form-check-input'
+          label.form-check-label for="sort_by_date" Nach Datum
+        .form-check
+          = f.radio_button :sort_by, :score, onchange: "this.form.submit();", class: 'form-check-input'
+          label.form-check-label for="sort_by_score" Nach Relevanz

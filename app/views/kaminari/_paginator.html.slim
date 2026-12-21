@@ -1,5 +1,5 @@
-= paginator.render do
-  .pagination-centered
+nav[aria-label="Page navigation"]
+  = paginator.render do
     ul.pagination
       == first_page_tag unless current_page.first?
       == prev_page_tag unless current_page.first?

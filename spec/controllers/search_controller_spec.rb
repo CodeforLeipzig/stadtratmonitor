@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe SearchController, type: :controller, elasticsearch: true do
+RSpec.describe SearchController, type: :controller, opensearch: true do
   describe 'GET #index' do
     it 'returns http success' do
       get :index, body: 'leipzig'

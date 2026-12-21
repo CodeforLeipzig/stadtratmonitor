@@ -8,32 +8,36 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
     environment:
-      - ELASTICSEARCH_URL=${ELASTICSEARCH_URL:-http://elasticsearch:9200}
+      - OPENSEARCH_URL=${OPENSEARCH_URL:-http://opensearch:9200}
       - APPLICATION_HOST=${APPLICATION_HOST:-localhost}
       - SHARED_IMPORT_SECRET=$SHARED_IMPORT_SECRET
     networks:
       - stadtratmonitor
-  elasticsearch:
-    container_name: stadtratmonitor-elasticsearch
-    user: elasticsearch
-    build: ./docker/elasticsearch
+  opensearch:
+    container_name: stadtratmonitor-opensearch
+    user: opensearch
+    build: ./docker/opensearch
     environment:
       - discovery.type=single-node
       - bootstrap.memory_lock=true
-      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
     ports:
       - "127.0.0.1:9215:9200"
     volumes:
-      - ${ESDATA:-esdata}:/usr/share/elasticsearch/data //read, write and execute
-      - ./docker/elasticsearch/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml
-    command: sh -c "/usr/share/elasticsearch/bin/elasticsearch"
+      - ${ESDATA:-esdata}:/usr/share/opensearch/data
+      - ./docker/opensearch/opensearch.yml:/usr/share/opensearch/config/opensearch.yml
+    command: sh -c "/usr/share/opensearch/bin/opensearch"
     networks:
       - stadtratmonitor
-  elastichq:
-    container_name: stadtratmonitor-elastichq
-    image: elastichq/elasticsearch-hq
+  opensearch-dashboards:
+    container_name: stadtratmonitor-opensearch-dashboards
+    image: opensearchproject/opensearch-dashboards:2.11.1
     ports:
-      - "127.0.0.1:5000:5000"
+      - "127.0.0.1:5601:5601"
+    environment:
+      - OPENSEARCH_HOSTS=http://opensearch:9200
+    networks:
+      - stadtratmonitor
 
 volumes:
   esdata:

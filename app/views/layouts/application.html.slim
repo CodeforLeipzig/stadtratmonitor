@@ -4,22 +4,24 @@ html
     title Stadtratmonitor Leipzig
     meta[charset='utf-8']
     meta(name="viewport" content="width=device-width, initial-scale=1.0")
-    = stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track' => true
+    = stylesheet_link_tag "application", "data-turbo-track": "reload"
+    = javascript_include_tag "application", "data-turbo-track": "reload", defer: true
     = csrf_meta_tags
     = auto_discovery_link_tag(:rss, params.merge(format: :rss))
 
   body
-    .row
-      .small-12.columns
-        .clearfix
-        h1[id="title" class="left"] = link_to 'Stadtratmonitor Leipzig', search_path
-        div(class="right")
-          div(class="left") = link_to_unless_current 'Suche', search_path
-          div(class="left header_indent") = link_to_unless_current 'Karte', geo_path
-          div(class="left header_indent") = link_to_unless_current 'Glossar', glossary_url
-          div(class="right header_indent") = link_to_unless_current 'Impressum', impressum_url
+    .container.mt-4
+      .row
+        .col-12
+          .clearfix
+          h1#title.left = link_to 'Stadtratmonitor Leipzig', search_path
+          div(class="right")
+            div(class="left") = link_to_unless_current 'Suche', search_path
+            div(class="left header_indent") = link_to_unless_current 'Karte', geo_path
+            div(class="left header_indent") = link_to_unless_current 'Glossar', glossary_url
+            div(class="right header_indent") = link_to_unless_current 'Impressum', impressum_url
+            div(class="clear")
           div(class="clear")
-        div(class="clear")
-        - flash.each do |name, msg|
-          = content_tag :div, msg, class: name
-        = yield
+          - flash.each do |name, msg|
+            = content_tag :div, msg, class: name
+          = yield

@@ -7,7 +7,7 @@ class PaperSearch < ActiveRecord::Base
   end
 
   def self.definition(q, options = {})
-    Elasticsearch::DSL::Search.search do
+    Opensearch::DSL::Search.search do
       sort do
         by '_score' if options[:sort_by] == 'score'
         by :published_at, order: 'desc'
@@ -43,7 +43,7 @@ class PaperSearch < ActiveRecord::Base
 
       aggregation :paper_types do
         # filter by originator
-        f = Elasticsearch::DSL::Search::Filters::Bool.new
+        f = Opensearch::DSL::Search::Filters::Bool.new
         f.must { match_all }
         if options[:originator].present?
           f.must { term originator: options[:originator] }
@@ -59,7 +59,7 @@ class PaperSearch < ActiveRecord::Base
 
       aggregation :originators do
         # filter by paper_type
-        f = Elasticsearch::DSL::Search::Filters::Bool.new
+        f = Opensearch::DSL::Search::Filters::Bool.new
         f.must { match_all }
         if options[:paper_type].present?
           f.must { term paper_type: options[:paper_type] }

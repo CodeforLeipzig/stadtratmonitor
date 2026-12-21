@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.feature 'Search filters', type: :feature, elasticsearch: true do
+RSpec.feature 'Search filters', type: :feature, opensearch: true do
   before(:each) do
     @antrag    = FactoryBot.create(:paper,
                                    paper_type: 'Antrag',
@@ -19,7 +19,7 @@ RSpec.feature 'Search filters', type: :feature, elasticsearch: true do
                                    paper_type: 'Vorlage',
                                    name: 'Mehr Ampeln in der Innenstadt',
                                    originator: 'Oberbürgermeister')
-    Paper.__elasticsearch__.refresh_index!
+    Paper.__opensearch__.refresh_index!
   end
 
   scenario 'Displays paper types and their respective count witin the search results' do

@@ -38,10 +38,10 @@ Click on the newsfeed icon in the address bar
 ![Abonnieren mit Firefox](https://cloud.githubusercontent.com/assets/994131/14060508/fe7f4514-f366-11e5-85ae-2fa2e50b91ea.JPG)
 
 Copy the URL from the address bar
-![RSS URL in Firefox](https://cloud.githubusercontent.com/assets/994131/14060515/30140e98-f367-11e5-9c77-86ba626e3c1b.JPG)
+![URL kopieren](https://cloud.githubusercontent.com/assets/994131/14060515/30140e98-f367-11e5-9c77-86ba626e3c1b.JPG)
 
 Create a new Feed in RSSOWL and paste the just copied URL in the form
-![RSSOWL Feed](https://cloud.githubusercontent.com/assets/8532690/14472067/bbc5a64e-00f1-11e6-8e3e-551067b508e3.png)
+![Neuen Feed in RSSOWL erstellen](https://cloud.githubusercontent.com/assets/8532690/14472067/bbc5a64e-00f1-11e6-8e3e-551067b508e3.png)
 
 When updating the feed in RSSOWL (or any other RSS reader of your choice) time after time all new papers matching the search query criteria will appear.
 
@@ -50,16 +50,17 @@ There are two ways to run this app: using a local development setup, or using
 docker.
 
 ### Local machine setup
-1. Install Ruby, Bundler, Elasticsearch
-2. Start Elasticsearch: `elasticsearch`
+1. Install Ruby 3.4, Bundler, OpenSearch
+2. Start OpenSearch: `opensearch`
 3. Setup Rails app: `bundle && bundle exec rake db:setup`
-4. See “[Importing data via Allris Scraper](#importing-data-via-allris-scraper-optional)” below
-5. Start Rails server: `bundle exec rails s`
-6. Open [localhost:3000](http://localhost:3000)
+4. Build frontend assets: `yarn && yarn build && yarn build:css`
+5. See “[Importing data via Allris Scraper](#importing-data-via-allris-scraper-optional)” below
+6. Start Rails server: `bundle exec rails s`
+7. Open [localhost:3000](http://localhost:3000)
 
 ### Using Container (Docker/Podman/…)
 1. [Install Yarn](https://classic.yarnpkg.com/lang/en/docs/install/#debian-stable)
-2. Build the application: `yarn && yarn build:css`
+2. Build the application: `yarn && yarn build && yarn build:css`
 3. [Install Docker and Docker Compose](https://docs.docker.com/compose/install/)
 4. Start the application: `docker-compose up`
 5. Initialize the database: `docker exec stadtratmonitor-web sh -c "rake db:setup && rake import_papers && rake index:rebuild"`

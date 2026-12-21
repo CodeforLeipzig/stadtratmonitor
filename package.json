@@ -1,20 +1,19 @@
 {
   "name": "app",
-  "private": "true",
+  "private": true,
   "scripts": {
-    "build:css": "sass ./app/assets/stylesheets/application.bootstrap.scss:./app/assets/builds/application.css --no-source-map --load-path=node_modules",
+    "build:css": "sass ./app/assets/stylesheets/application.scss:./app/assets/builds/application.css --no-source-map --load-path=node_modules",
     "build": "esbuild app/javascript/*.* --bundle --sourcemap --outdir=app/assets/builds --public-path=assets"
   },
   "dependencies": {
+    "@hotwired/turbo": "^8.0.4",
     "@popperjs/core": "^2.11.7",
-    "bootstrap": "^5.2.3",
-    "bootstrap-icons": "^1.10.3",
-    "bootstrap-scss": "^5.2.3",
-    "esbuild": "^0.17.15",
-    "foundation": "^4.2.1-1",
-    "foundation-sites": "^6.7.5"
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "esbuild": "^0.24.0",
+    "leaflet": "^1.9.4"
   },
   "devDependencies": {
-    "sass": "^1.62.1"
+    "sass": "^1.83.0"
   }
 }

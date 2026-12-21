@@ -8,7 +8,7 @@ div
   - else
     | #{pluralize(@papers.total, "Dokument", "Dokumente")} in der Datenbank
 div
-  ul.no-bullet#search_results
+  ul.list-unstyled#search_results
     - @papers.each do |doc|
       li.search-result
         article
@@ -18,7 +18,6 @@ div
               - @sub[doc.reference].each do |sub|
                 li class="#{'current' if sub.reference == doc.reference}"
                   div = link_to "#{l sub.published_at.to_date}: #{sub.paper_type} von #{sub.originator.join(", ")}", sub.url, target: '_blank'
-              
 
-div#pagination
+div#pagination.mt-3
   = paginate @papers

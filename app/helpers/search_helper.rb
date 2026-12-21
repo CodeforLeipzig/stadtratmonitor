@@ -15,12 +15,12 @@ module SearchHelper
 
   def filter_select(builder, name, desc, facets, selected)
     capture do
-      concat(builder.label(name, desc))
+      concat(builder.label(name, desc, class: 'form-label'))
       concat(
         builder.select(name,
                        options_from_collection_for_select(facets, :term, :term_with_count, selected),
                        { include_blank: true },
-                       { onchange: 'this.form.submit();' })
+                       { onchange: 'this.form.submit();', class: 'form-select' })
       )
     end
   end
