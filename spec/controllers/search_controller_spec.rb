@@ -5,33 +5,26 @@ require 'rails_helper'
 RSpec.describe SearchController, type: :controller, opensearch: true do
   describe 'GET #index' do
     it 'returns http success' do
-      get :index, body: 'leipzig'
+      get :index, params: { paper_search: { query: 'leipzig' } }
       expect(response).to have_http_status(:success)
     end
 
     it 'assigns @search_definition with default sort order' do
       search = PaperSearch.new(sort_by: 'date')
-      get :index, body: 'leipzig'
+      get :index, params: { paper_search: { query: 'leipzig' } }
       expect(assigns(:search_definition).attributes).to eq(search.attributes)
     end
 
     it 'renders the index template' do
-      get :index, body: 'leipzig'
+      get :index, params: { paper_search: { query: 'leipzig' } }
       expect(response).to render_template(:index)
     end
 
     it 'returns rss' do
-      get :index, format: 'rss', body: 'leipzig'
+      get :index, params: { paper_search: { query: 'leipzig' } }, format: 'rss'
       expect(response).to be_success
       expect(response).to render_template(:index)
       expect(response.content_type).to eq('application/rss+xml')
-      # expect(response.body).to have_tag "rss" do
-      #  with_tag "channel" do
-      #    with_tag "title"
-      #    with_tag "description"
-      #    with_tag "link"
-      #  end
-      # end
     end
   end
 end

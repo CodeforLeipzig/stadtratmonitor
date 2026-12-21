@@ -52,6 +52,7 @@ group :test do
   gem 'faker'
   gem 'coveralls'
   gem 'rails-controller-testing'
+  gem 'selenium-webdriver'
   gem 'shoulda-matchers', '~> 6.0'
   gem 'simplecov', require: false
 end
