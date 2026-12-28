@@ -1,5 +1,10 @@
-tmp
 log
 .vagrant
 .git
 coverage
+.env
+.bundle
+node_modules
+tmp
+dump
+app/assets/builds

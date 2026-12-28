@@ -3,16 +3,19 @@
 #   docker compose -f docker-compose.prod.yml up -d
 # Not for local dev use: container names and volumes overlap with docker-compose.yml.
 # OpenSearch Dashboards is intentionally not included in production.
+# No repository checkout needed: application code, frontend assets and the
+# OpenSearch config are baked into the images.
 #
 # Required variables (set them in .env next to this file; .env is gitignored):
-#   REGISTRY=registry.example.com              image registry host
+#   REGISTRY=registry.example.com               image registry host
 #   APPLICATION_HOST=stadtratmonitor.example.de
 #   SHARED_IMPORT_SECRET=...
+#   SECRET_KEY_BASE=...                         generate with: rake secret
 # Optional:
-#   ESDATA=/var/lib/stadtratmonitor/esdata     host directory for OpenSearch data
-#                                              (default: named volume "esdata";
-#                                              host directories must be writable
-#                                              by the opensearch user)
+#   ESDATA=/var/lib/stadtratmonitor/esdata      host directory for OpenSearch data
+#                                               (default: named volume "esdata";
+#                                               host directories must be writable
+#                                               by the opensearch user)
 #
 # Images must be built and pushed beforehand:
 #   docker build -f container/base/Dockerfile    -t $REGISTRY/stadtratmonitor/base:latest .
@@ -22,27 +25,29 @@
 #   docker push $REGISTRY/stadtratmonitor/deploy:latest
 #   docker push $REGISTRY/stadtratmonitor/opensearch:latest
 # Note: the FROM lines in container/*/Dockerfile must use the same registry.
+#
+# Persistent data (include these volumes in backups):
+#   srm-data  SQLite database, mounted at /data in the web container
+#   esdata    OpenSearch data
 
 services:
   web:
     image: ${REGISTRY:?Set REGISTRY in .env}/stadtratmonitor/deploy:latest
     container_name: stadtratmonitor-web
     restart: unless-stopped
-    volumes:
-      # The image contains no app code. Either keep a git checkout (with built
-      # assets: yarn && yarn build && yarn build:css) next to this file, or bake
-      # the code into the image and remove this mount.
-      - .:/app/
     ports:
       # Requires a reverse proxy on the same host (nginx/Apache with TLS).
       - "127.0.0.1:3000:3000"
     environment:
-      - RAILS_ENV=production
-      - RACK_ENV=production
       # In-container URL; .env OPENSEARCH_URL (localhost:9215) is for host access only
       - OPENSEARCH_URL=http://opensearch:9200
+      # SQLite lives in the persistent srm-data volume, not in the image.
+      - DATABASE_URL=sqlite3:///data/production.sqlite3
       - APPLICATION_HOST=${APPLICATION_HOST:?Set APPLICATION_HOST in .env}
       - SHARED_IMPORT_SECRET=${SHARED_IMPORT_SECRET:?Set SHARED_IMPORT_SECRET in .env}
+      - SECRET_KEY_BASE=${SECRET_KEY_BASE:?Set SECRET_KEY_BASE in .env}
+    volumes:
+      - srm-data:/data
     networks:
       - stadtratmonitor
   opensearch:
@@ -58,12 +63,12 @@ services:
     # network. For admin access optionally add: - "127.0.0.1:9215:9200"
     volumes:
       - ${ESDATA:-esdata}:/usr/share/opensearch/data
-      - ./docker/opensearch/opensearch.yml:/usr/share/opensearch/config/opensearch.yml
     command: sh -c "/usr/share/opensearch/bin/opensearch"
     networks:
       - stadtratmonitor
 
 volumes:
   esdata:
+  srm-data:
 networks:
   stadtratmonitor:

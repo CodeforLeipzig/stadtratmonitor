@@ -1,5 +1,7 @@
 FROM opensearchproject/opensearch:2.11.1
 
+COPY opensearch.yml /usr/share/opensearch/config/opensearch.yml
+
 RUN \
   mkdir -p /usr/share/opensearch/config/analysis && \
   pushd /usr/share/opensearch/config/analysis && \
