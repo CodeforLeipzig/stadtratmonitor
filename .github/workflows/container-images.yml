@@ -3,7 +3,7 @@ name: Build Container Images
 on:
   push:
     paths:
-      - '.github/container-images.yml'
+      - '.github/workflows/container-images.yml'
       - 'container/**'
       - 'Gemfile'
       - 'Gemfile.lock'
@@ -18,41 +18,18 @@ jobs:
     steps:
     - uses: actions/checkout@v3
 
-    - name: Log in to package registry
-      uses: docker/login-action@v1
-      with:
-        registry: https://localhost:5000/
-        username: ${{ secrets.REGISTRY_USERNAME }}
-        password: ${{ secrets.REGISTRY_TOKEN }}
+    # Build-only check: no registry login and no push.
+    # Images are tagged with their local registry names so that the
+    # 'FROM localhost:5000/stadtratmonitor/base:latest' references in the
+    # child Dockerfiles resolve against the locally built base image.
+    - name: Build Base image
+      run: docker build -f container/base/Dockerfile -t localhost:5000/stadtratmonitor/base:latest .
 
-    - name: Build and push Base image
-      uses: docker/build-push-action@v2
-      with:
-        context: .
-        file: ./container/base/Dockerfile
-        push: true
-        tags: localhost:5000/stadtratmonitor/base:latest
+    - name: Build Deploy image
+      run: docker build -f container/deploy/Dockerfile -t localhost:5000/stadtratmonitor/deploy:latest .
 
-    - name: Build and push Deploy image
-      uses: docker/build-push-action@v2
-      with:
-        context: .
-        file: ./container/deploy/Dockerfile
-        push: true
-        tags: localhost:5000/stadtratmonitor/deploy:latest
+    - name: Build Develop image
+      run: docker build -f container/develop/Dockerfile -t localhost:5000/stadtratmonitor/develop:latest .
 
-    - name: Build and push Develop image
-      uses: docker/build-push-action@v2
-      with:
-        context: .
-        file: ./container/develop/Dockerfile
-        push: true
-        tags: localhost:5000/stadtratmonitor/develop:latest
-
-    - name: Build and push Test image
-      uses: docker/build-push-action@v2
-      with:
-        context: .
-        file: ./container/test/Dockerfile
-        push: true
-        tags: localhost:5000/stadtratmonitor/test:latest
+    - name: Build Test image
+      run: docker build -f container/test/Dockerfile -t localhost:5000/stadtratmonitor/test:latest .
