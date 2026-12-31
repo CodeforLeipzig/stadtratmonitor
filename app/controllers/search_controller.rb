@@ -27,23 +27,14 @@ class SearchController < ApplicationController
     @papers = @response.page(params[:page]).results
     @sub = {}
     @papers.each do |paper|
-      next if paper.reference.nil? && paper.reference.contains('-')
+      next if paper.reference.blank?
 
-      segments = paper.reference.split('-')
-      id = ((paper.reference.start_with?('VI-') || paper.reference.start_with?('VII-')) && segments.count > 2 ?
-        segments[2] : segments[1])
-      escaped_chars = Regexp.escape('\\+-*:()[]{}&!?^|\/')
-      sanitized_id = id.gsub(/([#{escaped_chars}])/, '\\\\\1')
-      %w[AND OR NOT].each do |reserved|
-        escaped_reserved = reserved.split('').map { |c| "\\#{c}" }.join('')
-        sanitized_id = sanitized_id.gsub('/\s*\b(#{reserved.upcase})\b\s*/',
-                                         " #{escaped_reserved} ")
-      end
+      stem = reference_stem(paper.reference)
       @sub_search_definition = OpenSearch::DSL::Search.search do
         query do
-          query_string do
-            query '*' + sanitized_id + '*'
-            fields ['reference']
+          bool do
+            should { term reference: stem }
+            should { wildcard reference: "#{stem}-*" }
           end
         end
 
@@ -61,6 +52,16 @@ class SearchController < ApplicationController
 
   def search_params
     params.fetch(:paper_search, {}).permit(:query, :paper_type, :originator, :sort_by)
+  end
+
+  # Reference stem of a paper family: everything up to and including the first
+  # numeric segment (the paper id), e.g. 'VI-A-01266' for 'VI-A-01266-NF-002'.
+  # The id is only unique together with its prefix (Sitzungsperiode), so the
+  # family is grouped by stem, not by id alone.
+  def reference_stem(reference)
+    segments = reference.split('-')
+    id_index = segments.index { |segment| segment.match?(/\d/) } || segments.length - 1
+    segments[0..id_index].join('-')
   end
 
   def extract_facets(name)

@@ -133,27 +133,6 @@ RSpec.feature 'Basic search', type: :feature, opensearch: true do
     expect(result_subentries[2]).to have_link(linkname3, href: main_paper.url)
   end
 
-  scenario 'Papers with common reference id handled also for missing prefix' do
-    main_paper = FactoryBot.create(:paper, published_at: '2016-12-19T19:00:00',
-                                           name: 'Opendata als default', reference: 'VI-0815')
-    new_paper1 = FactoryBot.create(:paper, published_at: '2016-12-23T12:00:00',
-                                           name: 'Opendata als optional', reference: 'VI-0815-NF-01')
-    new_paper2 = FactoryBot.create(:paper, published_at: '2016-12-23T12:00:00',
-                                           name: 'Opendata als nicht optional', reference: '-0815-NF-01-ÄA-01')
-    Paper.__opensearch__.refresh_index!
-    visit search_path(params: { paper_search: { query: 'default' } })
-    expect(page).to have_content('1 Dokument in der Datenbank')
-    result_entry = page.find('li.search-result', match: :first)
-
-    result_subentries = result_entry.find('ul').all('li')
-    linkname1 = get_linkname(new_paper1)
-    expect(result_subentries[0]).to have_link(linkname1, href: new_paper1.url)
-    linkname2 = get_linkname(new_paper2)
-    expect(result_subentries[1]).to have_link(linkname2, href: new_paper2.url)
-    linkname3 = get_linkname(main_paper)
-    expect(result_subentries[2]).to have_link(linkname3, href: main_paper.url)
-  end
-
   scenario "Finds 'Testen' with search 'Test'" do
     paper = FactoryBot.create(:paper, name: 'Testen')
     Paper.__opensearch__.refresh_index!
