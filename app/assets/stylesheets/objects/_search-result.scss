@@ -1,5 +1,9 @@
 .search-result {
   margin-bottom: 1.2em;
+  background-color: $white;
+  border: 1px solid $gray-200;
+  border-radius: $border-radius-lg;
+  padding: 1rem 1.25rem;
 }
 
 .search-result article {
@@ -9,9 +13,24 @@
 .search-result h4 {
   line-height: normal;
   font-size: 1.2rem;
-  margin-bottom: 0.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.search-result .excerpt {
+  color: $gray-600;
+  font-size: 0.95rem;
+}
+
+.search-result article ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.search-result article ul li {
+  padding: 0.15rem 0;
 }
 
 .search-result .current {
-  font-weight: 'bold';
+  font-weight: bold;
 }

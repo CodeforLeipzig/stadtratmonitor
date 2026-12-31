@@ -1,4 +1,4 @@
-= form_for @search_definition, url: search_path, method: :get do |f|
+= form_for @search_definition, url: search_path, method: :get, html: { class: 'search-form' } do |f|
   .row
     .col
       = f.text_field :query, placeholder: 'Suche…', autofocus: true, class: 'form-control mb-3'
@@ -13,11 +13,11 @@
       .col-md-4.mb-3
         = filter_select(f, "originator", "Einreicher", @originator_facets, @search_definition.originator)
       .col-md-4.mb-3
-        label.f.form-label Sortierung
-        .form-check
+        label.form-label.d-block Sortierung
+        .form-check.form-check-inline
           = f.radio_button :sort_by, :date, onchange: "this.form.submit();", class: 'form-check-input'
           label.form-check-label for="sort_by_date" Nach Datum
-        .form-check
+        .form-check.form-check-inline
           = f.radio_button :sort_by, :score, onchange: "this.form.submit();", class: 'form-check-input'
           label.form-check-label for="sort_by_score" Nach Relevanz
     .row

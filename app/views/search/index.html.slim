@@ -1,7 +1,7 @@
 div
   = render 'search/form'
 
-.clearfix
+.clearfix.search-count
   - if params[:q].present?
     .left
       | #{@papers.total} Treffer
