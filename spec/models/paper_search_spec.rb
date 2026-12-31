@@ -45,5 +45,14 @@ RSpec.describe PaperSearch, type: :model do
         expect(must).to include({ range: { published_at: { gte: '2020-01-01' } } })
       end
     end
+
+    it 'requests enough facet buckets to list all values' do
+      definition = PaperSearch.definition('Antrag')
+      %i[paper_types originators].each do |name|
+        terms = definition[:aggregations][name][:aggregations][name][:terms]
+        # the terms aggregation defaults to 10 buckets, which hides values
+        expect(terms[:size]).to be > 10
+      end
+    end
   end
 end

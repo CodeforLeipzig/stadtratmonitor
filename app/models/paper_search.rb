@@ -53,6 +53,8 @@ class PaperSearch < ActiveRecord::Base
           aggregation :paper_types do
             terms do
               field 'paper_type'
+              # default is 10 buckets; there are more paper types than that
+              size 100
             end
           end
         end
@@ -63,6 +65,8 @@ class PaperSearch < ActiveRecord::Base
           aggregation :originators do
             terms do
               field 'originator'
+              # default is 10 buckets; there are well over a thousand originators
+              size 2000
             end
           end
         end

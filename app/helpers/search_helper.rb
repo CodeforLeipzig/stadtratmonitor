@@ -20,7 +20,8 @@ module SearchHelper
         builder.select(name,
                        options_from_collection_for_select(facets, :term, :term_with_count, selected),
                        { include_blank: true },
-                       { onchange: 'this.form.submit();', class: 'form-select' })
+                       { onchange: 'this.form.submit();', class: 'form-select',
+                         data: { facet_filter: true } })
       )
     end
   end
