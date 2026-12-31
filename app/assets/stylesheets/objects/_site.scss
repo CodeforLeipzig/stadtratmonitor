@@ -35,6 +35,24 @@
   }
 }
 
+// Sticky top area on the search page: title + search form stay visible
+.sticky-top-area {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background-color: $body-bg;
+  padding-top: 0.75rem;
+}
+
+// Sticky pagination at the bottom of the search results
+#pagination {
+  position: sticky;
+  bottom: 0;
+  z-index: 1020;
+  background-color: $body-bg;
+  padding: 0.75rem 0;
+}
+
 // Number of search results
 .search-count {
   color: $gray-600;
@@ -48,9 +66,13 @@
   margin-bottom: 1.5rem;
 }
 
-// Filter section heading
-fieldset legend {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
+// Collapsible filter section: rotate chevron when expanded
+.filter-toggle {
+  .bi-chevron-down {
+    transition: transform 0.2s;
+  }
+
+  &[aria-expanded='true'] .bi-chevron-down {
+    transform: rotate(180deg);
+  }
 }

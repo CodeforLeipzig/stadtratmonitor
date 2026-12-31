@@ -5,8 +5,13 @@
     .col-auto
       = link_to rss_search_path(@search_definition), class: 'btn btn-outline-secondary mb-3', title: 'RSS-Feed dieser Suche abonnieren' do
         i.bi.bi-rss
-  fieldset
-    legend Ergebnisse filtern
+  - filters_active = @search_definition.paper_type.present? || @search_definition.originator.present? || @search_definition.published_at_from.present? || @search_definition.published_at_to.present?
+  .mb-2
+    button.btn.btn-sm.btn-outline-secondary.filter-toggle[type='button' data-bs-toggle='collapse' data-bs-target='#search-filters' aria-expanded=filters_active.to_s aria-controls='search-filters']
+      i.bi.bi-funnel.me-1
+      | Ergebnisse filtern
+      i.bi.bi-chevron-down.ms-1
+  #search-filters.collapse class=('show' if filters_active)
     .row
       .col-md-4.mb-3
         = filter_select(f, "paper_type", "Typ", @paper_type_facets, @search_definition.paper_type)
