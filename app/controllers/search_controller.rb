@@ -25,6 +25,7 @@ class SearchController < ApplicationController
   def execute_search
     @response = Paper.search(@search_definition.to_definition)
     @papers = @response.page(params[:page]).results
+    @highlights = extract_highlights
     @sub = {}
     @papers.each do |paper|
       next if paper.reference.blank?
@@ -48,6 +49,16 @@ class SearchController < ApplicationController
     end
     @paper_type_facets = extract_facets('paper_types')
     @originator_facets = extract_facets('originators')
+  end
+
+  # Text excerpt around the first match of each search hit, keyed by paper id.
+  # Prefers the content field and falls back to the name if only the name matched.
+  def extract_highlights
+    (@response.response.dig('hits', 'hits') || []).each_with_object({}) do |hit, highlights|
+      highlight = hit['highlight'] || {}
+      fragment = highlight.dig('content', 0) || highlight.dig('name', 0)
+      highlights[hit['_id'].to_s] = fragment if fragment.present?
+    end
   end
 
   def search_params

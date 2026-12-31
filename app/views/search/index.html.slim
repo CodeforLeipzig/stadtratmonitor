@@ -13,6 +13,9 @@ div
       li.search-result
         article
           h4 = doc.name
+          - excerpt = @highlights[doc.id.to_s]
+          - if excerpt.present?
+            p.excerpt = sanitize(excerpt, tags: %w[mark])
           - if @sub[doc.reference]
             ul
               - @sub[doc.reference].each do |sub|

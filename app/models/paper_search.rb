@@ -40,6 +40,14 @@ class PaperSearch < ActiveRecord::Base
       # apply filter after aggregations
       post_filter filters
 
+      # text excerpt around the first match of each search hit
+      highlight do
+        pre_tags '<mark>'
+        post_tags '</mark>'
+        field :content, number_of_fragments: 1, fragment_size: 300
+        field :name, number_of_fragments: 1, fragment_size: 300
+      end
+
       aggregation :paper_types do
         filter paper_types_filter do
           aggregation :paper_types do
