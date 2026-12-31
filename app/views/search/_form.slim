@@ -15,3 +15,10 @@
         .form-check
           = f.radio_button :sort_by, :score, onchange: "this.form.submit();", class: 'form-check-input'
           label.form-check-label for="sort_by_score" Nach Relevanz
+    .row
+      .col-md-4.mb-3
+        = f.label :published_at_from, 'Veröffentlicht von', class: 'form-label'
+        = f.date_field :published_at_from, onchange: "this.form.submit();", class: 'form-control'
+      .col-md-4.mb-3
+        = f.label :published_at_to, 'Veröffentlicht bis', class: 'form-label'
+        = f.date_field :published_at_to, onchange: "this.form.submit();", class: 'form-control'

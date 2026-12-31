@@ -51,7 +51,8 @@ class SearchController < ApplicationController
   end
 
   def search_params
-    params.fetch(:paper_search, {}).permit(:query, :paper_type, :originator, :sort_by)
+    params.fetch(:paper_search, {}).permit(:query, :paper_type, :originator, :sort_by,
+                                           :published_at_from, :published_at_to)
   end
 
   # Reference stem of a paper family: everything up to and including the first
