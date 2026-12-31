@@ -72,6 +72,6 @@ class PaperSearch < ActiveRecord::Base
           end
         end
       end
-    end
+    end.to_hash.merge(track_total_hits: true)
   end
 end

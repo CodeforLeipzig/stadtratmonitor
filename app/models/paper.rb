@@ -24,7 +24,7 @@ class Paper < ActiveRecord::Base
   index_name ['srm', Rails.env, base_class.to_s.pluralize.underscore].join('_')
 
   settings index: {
-    number_of_shards: 1,
+    number_of_shards: 1, max_result_window: 100_000,
     analysis: {
       filter: {
         german_stop: {
