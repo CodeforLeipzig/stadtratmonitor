@@ -92,7 +92,10 @@ class Paper < ActiveRecord::Base
           reference: record['reference'],
           url: record['url']
         }
-        record = find_or_initialize_by(url: attributes[:url])
+        # same paper may arrive under a different url (unique index on reference + body)
+        record = find_by(url: attributes[:url])
+        record ||= find_by(reference: attributes[:reference], body: attributes[:body]) if attributes[:reference].present?
+        record ||= new
         out = record.update(attributes)
         if !out
           puts "Not imported #{attributes[:name]}: #{record.errors.messages}"

@@ -51,4 +51,37 @@ RSpec.describe Paper do
 
     it { should validate_length_of(:resolution).is_at_most(30_000) }
   end
+
+  describe '.import_from_json' do
+    let(:attributes) do
+      {
+        'body' => 'Leipzig',
+        'content' => 'Lorem ipsum',
+        'name' => 'Testvorlage',
+        'resolution' => nil,
+        'originator' => 'Fraktion DIE LINKE',
+        'paper_type' => 'Antrag',
+        'published_at' => '2020-04-02',
+        'reference' => 'VI-HP-07165',
+        'url' => 'https://ratsinfo.leipzig.de/bi/vo020.asp?VOLFDNR=1012177'
+      }
+    end
+
+    it 'imports new papers' do
+      expect { Paper.import_from_json([attributes].to_json) }.to change(Paper, :count).by(1)
+    end
+
+    it 'updates the existing paper matched by url' do
+      paper = FactoryBot.create(:paper, url: attributes['url'])
+      expect { Paper.import_from_json([attributes.merge('name' => 'Neuer Name')].to_json) }
+        .not_to change(Paper, :count)
+      expect(paper.reload.name).to eq('Neuer Name')
+    end
+
+    it 'updates the existing paper with same reference and body but different url' do
+      paper = FactoryBot.create(:paper, reference: attributes['reference'], body: attributes['body'])
+      expect { Paper.import_from_json([attributes].to_json) }.not_to change(Paper, :count)
+      expect(paper.reload.url).to eq(attributes['url'])
+    end
+  end
 end
