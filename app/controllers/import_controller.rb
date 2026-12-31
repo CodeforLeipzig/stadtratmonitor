@@ -6,8 +6,9 @@ class ImportController < ApplicationController
   def new_papers_callback
     received_secret = params[:secret]
     expected_secret = Rails.application.config.shared_import_secret
-    if received_secret != expected_secret
+    if expected_secret.blank? || received_secret != expected_secret
       print("secrets not match")
+      head :unauthorized
       return
     end
 

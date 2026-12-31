@@ -10,7 +10,7 @@
 #   REGISTRY=registry.example.com               image registry host
 #   APPLICATION_HOST=stadtratmonitor.example.de
 #   SHARED_IMPORT_SECRET=...
-#   SECRET_KEY_BASE=...                         generate with: rake secret
+#   SECRET_KEY_BASE=...                         generate with: openssl rand -hex 64
 # Optional:
 #   ESDATA=/var/lib/stadtratmonitor/esdata      host directory for OpenSearch data
 #                                               (default: named volume "esdata";
