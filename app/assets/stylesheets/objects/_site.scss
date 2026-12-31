@@ -19,10 +19,15 @@
     }
   }
 
+  .site-nav {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
   .site-nav a {
     color: $gray-700;
     text-decoration: none;
-    margin-left: 1.25rem;
 
     &:hover {
       color: $primary;
