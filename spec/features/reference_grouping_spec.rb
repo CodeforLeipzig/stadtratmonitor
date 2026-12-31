@@ -71,4 +71,22 @@ RSpec.feature 'Reference grouping', type: :feature, opensearch: true do
     expect(result_subentries[0]).to have_link(get_linkname(new_paper), href: new_paper.url)
     expect(result_subentries[1]).to have_link(get_linkname(main_paper), href: main_paper.url)
   end
+
+  scenario 'Referenced papers link to external sites' do
+    paper = FactoryBot.create(:paper, name: 'Opendata als default', reference: 'VIII-DS-00055')
+    Paper.__opensearch__.refresh_index!
+    visit search_path(params: { paper_search: { query: 'default' } })
+    result_entry = page.find('li.search-result', match: :first)
+
+    result_subentries = result_entry.find('ul').all('li')
+    expect(result_subentries.count).to eq(1)
+    expect(result_subentries[0]).to have_link(
+      'LFK',
+      href: "https://ratsinfo.leipzigfuersklima.de/vorlage/#{paper.reference}/"
+    )
+    expect(result_subentries[0]).to have_link(
+      'SRW',
+      href: "https://ungeschneuer.github.io/StadtratWatch-Leipzig/suche/?q=#{paper.reference}"
+    )
+  end
 end

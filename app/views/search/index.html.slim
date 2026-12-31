@@ -17,7 +17,10 @@ div
             ul
               - @sub[doc.reference].each do |sub|
                 li class="#{'current' if sub.reference == doc.reference}"
-                  div = link_to "#{l sub.published_at.to_date}: #{sub.paper_type} von #{sub.originator.join(", ")}", sub.url, target: '_blank'
+                  div
+                    = link_to "#{l sub.published_at.to_date}: #{sub.paper_type} von #{sub.originator.join(", ")}", sub.url, target: '_blank'
+                    = link_to 'LFK', "https://ratsinfo.leipzigfuersklima.de/vorlage/#{u(sub.reference)}/", target: '_blank', class: 'btn btn-sm btn-outline-secondary ms-1'
+                    = link_to 'SRW', "https://ungeschneuer.github.io/StadtratWatch-Leipzig/suche/?q=#{u(sub.reference)}", target: '_blank', class: 'btn btn-sm btn-outline-secondary ms-1'
 
 div#pagination.mt-3
   = paginate @papers
