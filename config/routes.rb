@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   root to: 'search#index', as: :search
+  get '/rss' => 'search#index', as: :rss, defaults: { format: :rss }
   post '/import' => 'import#new_papers_callback'
   get '/map' => 'geo#index', as: :geo
   get '/glossary' => 'application#glossary', as: :glossary

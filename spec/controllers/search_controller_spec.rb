@@ -22,9 +22,9 @@ RSpec.describe SearchController, type: :controller, opensearch: true do
 
     it 'returns rss' do
       get :index, params: { paper_search: { query: 'leipzig' } }, format: 'rss'
-      expect(response).to be_success
+      expect(response).to have_http_status(:success)
       expect(response).to render_template(:index)
-      expect(response.content_type).to eq('application/rss+xml')
+      expect(response.media_type).to eq('application/rss+xml')
     end
   end
 end

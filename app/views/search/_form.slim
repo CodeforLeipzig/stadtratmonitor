@@ -1,5 +1,10 @@
 = form_for @search_definition, url: search_path, method: :get do |f|
-  = f.text_field :query, placeholder: 'Suche…', autofocus: true, class: 'form-control mb-3'
+  .row
+    .col
+      = f.text_field :query, placeholder: 'Suche…', autofocus: true, class: 'form-control mb-3'
+    .col-auto
+      = link_to rss_search_path(@search_definition), class: 'btn btn-outline-secondary mb-3', title: 'RSS-Feed dieser Suche abonnieren' do
+        i.bi.bi-rss
   fieldset
     legend Ergebnisse filtern
     .row

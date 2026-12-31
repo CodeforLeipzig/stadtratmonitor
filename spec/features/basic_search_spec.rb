@@ -18,6 +18,7 @@ RSpec.feature 'Basic search', type: :feature, opensearch: true do
     expect(page).to have_selector('label', text: 'Sortierung')
     expect(page).to have_field('paper_search_sort_by_date', type: 'radio')
     expect(page).to have_field('paper_search_sort_by_score', type: 'radio')
+    expect(page).to have_css('a[title="RSS-Feed dieser Suche abonnieren"] i.bi-rss')
   end
 
   scenario 'With empty query displays all documents' do

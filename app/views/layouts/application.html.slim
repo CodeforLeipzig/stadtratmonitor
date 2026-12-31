@@ -10,7 +10,7 @@ html
       = stylesheet_link_tag "geo", "data-turbo-track": "reload"
       = javascript_include_tag "geo", "data-turbo-track": "reload", defer: true
     = csrf_meta_tags
-    = auto_discovery_link_tag(:rss, params.merge(format: :rss))
+    = auto_discovery_link_tag(:rss, rss_path(request.query_parameters))
 
   body
     .container.mt-4
