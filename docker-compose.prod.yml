@@ -1,16 +1,18 @@
-# Production composition for the Strato server.
-# Standalone file (no merge with docker-compose.yml):
-#   docker compose -f docker-compose.prod.yml up -d
-# Not for local dev use: container names and volumes overlap with docker-compose.yml.
-# OpenSearch Dashboards is intentionally not included in production.
+# Production composition for the Strato server – Podman-/rootless-version
+#   podman-compose -f docker-compose.prod.yml up -d
+#
+# volume keys are without prefix by purpose. podman-compose prepends
+# project folder names:
+#   srm-data -> stadtratmonitor_srm-data
+#   esdata   -> stadtratmonitor_esdata
 # No repository checkout needed: application code, frontend assets and the
-# OpenSearch config are baked into the images.
+# OpenSearch config are baked into the images. bootstrap.memory_lock is rootless removed
 #
 # Required variables (set them in .env next to this file; .env is gitignored):
-#   REGISTRY=registry.example.com               image registry host
-#   APPLICATION_HOST=stadtratmonitor.example.de
+#   REGISTRY=...               image registry host
+#   APPLICATION_HOST=...
 #   SHARED_IMPORT_SECRET=...
-#   SECRET_KEY_BASE=...                         generate with: openssl rand -hex 64
+#   SECRET_KEY_BASE=...        generate with: openssl rand -hex 64
 # Optional:
 #   ESDATA=/var/lib/stadtratmonitor/esdata      host directory for OpenSearch data
 #                                               (default: named volume "esdata";
@@ -57,7 +59,6 @@ services:
     user: opensearch
     environment:
       - discovery.type=single-node
-      - bootstrap.memory_lock=true
       - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
     # No host port mapping: OpenSearch is only reachable inside the compose
     # network. For admin access optionally add: - "127.0.0.1:9215:9200"
