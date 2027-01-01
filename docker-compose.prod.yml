@@ -20,12 +20,12 @@
 #                                               by the opensearch user)
 #
 # Images must be built and pushed beforehand:
-#   docker build -f container/base/Dockerfile    -t $REGISTRY/stadtratmonitor/base:latest .
-#   docker build -f container/deploy/Dockerfile  -t $REGISTRY/stadtratmonitor/deploy:latest .
-#   docker build -f docker/opensearch/Dockerfile -t $REGISTRY/stadtratmonitor/opensearch:latest ./docker/opensearch
-#   docker push $REGISTRY/stadtratmonitor/base:latest
-#   docker push $REGISTRY/stadtratmonitor/deploy:latest
-#   docker push $REGISTRY/stadtratmonitor/opensearch:latest
+#   podman build -f container/base/Dockerfile    -t $REGISTRY/stadtratmonitor/base:latest .
+#   podman build -f container/deploy/Dockerfile  -t $REGISTRY/stadtratmonitor/deploy:latest .
+#   podman build -f docker/opensearch/Dockerfile -t $REGISTRY/stadtratmonitor/opensearch:latest ./docker/opensearch
+#   podman push --tls-verify=false $REGISTRY/stadtratmonitor/base:latest
+#   podman push --tls-verify=false $REGISTRY/stadtratmonitor/deploy:latest
+#   podman push --tls-verify=false $REGISTRY/stadtratmonitor/opensearch:latest
 # Note: the FROM lines in container/*/Dockerfile must use the same registry.
 #
 # Persistent data (include these volumes in backups):
@@ -48,6 +48,9 @@ services:
       - APPLICATION_HOST=${APPLICATION_HOST:?Set APPLICATION_HOST in .env}
       - SHARED_IMPORT_SECRET=${SHARED_IMPORT_SECRET:?Set SHARED_IMPORT_SECRET in .env}
       - SECRET_KEY_BASE=${SECRET_KEY_BASE:?Set SECRET_KEY_BASE in .env}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:?Set ADMIN_USERNAME in .env}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+
     volumes:
       - srm-data:/data
     networks:
