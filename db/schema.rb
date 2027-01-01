@@ -10,19 +10,45 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2027_01_01_080517) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_095043) do
   create_table "importers", force: :cascade do |t|
     t.string "url"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
   end
 
-  create_table "originator_mappings", force: :cascade do |t|
-    t.string "variant", null: false
-    t.string "canonical", null: false
+  create_table "originator_attributes", force: :cascade do |t|
+    t.integer "originator_id", null: false
+    t.string "key", null: false
+    t.text "value", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["originator_id", "key"], name: "index_originator_attributes_on_originator_id_and_key"
+    t.index ["originator_id"], name: "index_originator_attributes_on_originator_id"
+  end
+
+  create_table "originator_mappings", force: :cascade do |t|
+    t.string "variant", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "originator_id", null: false
+    t.index ["originator_id"], name: "index_originator_mappings_on_originator_id"
     t.index ["variant"], name: "index_originator_mappings_on_variant", unique: true
+  end
+
+  create_table "originator_splits", force: :cascade do |t|
+    t.string "variant", null: false
+    t.text "parts", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["variant"], name: "index_originator_splits_on_variant", unique: true
+  end
+
+  create_table "originators", force: :cascade do |t|
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_originators_on_name", unique: true
   end
 
   create_table "paper_searches", force: :cascade do |t|
@@ -57,4 +83,7 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_080517) do
     t.datetime "updated_at", precision: nil
     t.index ["email"], name: "index_users_on_email", unique: true
   end
+
+  add_foreign_key "originator_attributes", "originators"
+  add_foreign_key "originator_mappings", "originators"
 end

@@ -5,7 +5,10 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get 'originator_mappings', to: 'originator_mappings#index', as: :originator_mappings
-    post 'originator_mappings/normalize', to: 'originator_mappings#normalize', as: :normalize_originator_mapping
+    post 'originator_mappings/update', to: 'originator_mappings#update', as: :update_originator_mapping
+    resources :originators, only: %i[index show] do
+      resources :originator_attributes, only: %i[create destroy], path: 'attributes'
+    end
   end
   get '/map' => 'geo#index', as: :geo
   get '/glossary' => 'application#glossary', as: :glossary

@@ -1,0 +1,23 @@
+h1 Originators
+
+p
+  | Kanonische Originator-Entitäten mit Meta-Informationen, Schreibweisen
+  | und Kombinationen mit anderen Originators.
+
+- if @originators.any?
+  table
+    thead
+      tr
+        th Name
+        th Schreibweisen
+        th Attribute
+        th
+    tbody
+      - @originators.each do |originator|
+        tr
+          td = originator.name
+          td = originator.originator_mappings.size
+          td = originator.originator_attributes.size
+          td = link_to 'Details', admin_originator_path(originator)
+- else
+  p Noch keine Originators angelegt. Schreibweisen werden über die Einreicher-Normalisierung einem Originator zugeordnet.

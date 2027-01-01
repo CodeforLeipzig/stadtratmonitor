@@ -69,7 +69,7 @@ class Paper < ActiveRecord::Base
   end
 
   def split_originator
-    OriginatorMapping.apply(originator.to_s.split(/\d\.\s/).reject(&:blank?).map(&:strip))
+    OriginatorMapping.apply(OriginatorSegmenter.segments(originator))
   end
 
   def as_indexed_json(_options = {})

@@ -1,0 +1,61 @@
+h1 = @originator.name
+
+p = link_to '← Alle Originators', admin_originators_path
+
+h2 Meta-Informationen
+- if @attributes.any?
+  table
+    thead
+      tr
+        th Schlüssel
+        th Wert
+        th
+    tbody
+      - @attributes.each do |attribute|
+        tr
+          td = attribute.key
+          td = attribute.value
+          td
+            = button_to 'Löschen', admin_originator_originator_attribute_path(@originator, attribute), method: :delete
+- else
+  p Keine Meta-Informationen hinterlegt.
+
+h3 Attribut hinzufügen
+p
+  | Derselbe Schlüssel kann mehrfach mit verschiedenen Werten hinterlegt werden.
+= form_with url: admin_originator_originator_attributes_path(@originator), method: :post do |f|
+  = f.text_field :key, placeholder: 'Schlüssel', size: 20
+  = f.text_field :value, placeholder: 'Wert', size: 40
+  = f.submit 'Hinzufügen'
+
+h2 Schreibweisen
+ul
+  li
+    = "#{@originator.name} (kanonisch)"
+  - @variants.each do |variant|
+    li = variant
+
+h2 Kombinationen mit anderen Originators
+- if @combinations.any?
+  table
+    thead
+      tr
+        th Segment
+        th Papers
+    tbody
+      - @combinations.each do |segment, count|
+        tr
+          td = segment
+          td = count
+- else
+  p Keine Kombinationen mit anderen Originators gefunden.
+
+h2 Papers (#{@papers_total})
+- if @papers.any?
+  ul
+    - @papers.each do |paper|
+      li = "#{paper.reference}: #{paper.name}"
+  - if @papers_total > @papers.size
+    p Anzeige auf 200 Papers begrenzt.
+- else
+  p Keine Papers gefunden.

@@ -4,11 +4,11 @@ html
     title Stadtratmonitor Leipzig
     meta[charset='utf-8']
     meta(name="viewport" content="width=device-width, initial-scale=1.0")
-    = stylesheet_link_tag "application", "data-turbo-track": "reload"
-    = javascript_include_tag "application", "data-turbo-track": "reload", defer: true
+    link rel='stylesheet' href=public_asset_path('stylesheets', 'application.css') data-turbo-track='reload'
+    script src=public_asset_path('javascripts', 'application.js') data-turbo-track='reload' defer='defer'
     - if controller_name == 'geo'
-      = stylesheet_link_tag "geo", "data-turbo-track": "reload"
-      = javascript_include_tag "geo", "data-turbo-track": "reload", defer: true
+      link rel='stylesheet' href=public_asset_path('stylesheets', 'geo.css') data-turbo-track='reload'
+      script src=public_asset_path('javascripts', 'geo.js') data-turbo-track='reload' defer='defer'
     = csrf_meta_tags
     = auto_discovery_link_tag(:rss, rss_path(request.query_parameters))
 

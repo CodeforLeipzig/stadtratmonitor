@@ -1,16 +1,27 @@
 h1 Einreicher normalisieren
 
 p
-  | Verschiedene Schreibweisen von Einreichern auf eine kanonische Schreibweise abbilden.
-  | Beim Speichern oder Löschen eines Mappings werden die betroffenen Papers reindiziert,
-  | damit Auswahlbox und Filter Bereinigung übernehmen.
+  | Verschiedene Schreibweisen von Einreichern auf einen kanonischen Originator abbilden.
+  | Semikolon-getrennte Listen werden automatisch in Einzel-Originators zerlegt.
+  | Pro Variante per Radiobox wählen, ob das Feld als kanonischer Name oder als Aufteilung
+  | (Teile durch Semikolon trennen) gilt. „Übernahme“ kopiert den Original-String ins Feld,
+  | „Name“ dreht "Nachname, Vorname" um zu "Vorname Nachname“. „Speichern“ übernimmt die Werte.
+  | Nach einer Aufteilung erscheinen die Teile als eigene Varianten-Zeilen.
+  | Beim Speichern oder Löschen werden die betroffenen Papers reindiziert.
 
 - if @mappings.any?
   h2 Aktive Mappings
   ul
     - @mappings.each_value do |mapping|
       li
-        = "#{mapping.variant} → #{mapping.canonical}"
+        = "#{mapping.variant} → #{mapping.originator.name}"
+
+- if @splits.any?
+  h2 Aktive Aufteilungen
+  ul
+    - @splits.each_value do |split|
+      li
+        = "#{split.variant} → #{split.parts.join(' + ')}"
 
 h2 Varianten
 table
@@ -18,18 +29,39 @@ table
     tr
       th Variante
       th Papers
-      th Kanonischer Name
+      th Kanonischer Name / Aufteilung
       th
   tbody
-    - @segments.each do |segment, count|
-      tr
+    - @segments.each.with_index do |(segment, count), index|
+      - mapping = @mappings[segment]
+      - split = @splits[segment]
+      - mode = mapping ? 'canonical' : (split ? 'split' : 'canonical')
+      - value = mapping ? mapping.originator.name : (split ? split.parts.join('; ') : '')
+      - if segment == @overtake_variant
+        - mode = @overtake_mode if %w[canonical split].include?(@overtake_mode)
+        - value = @overtake_value.presence || segment
+      tr id="row-#{index}"
         td = segment
         td = count
         td
-          = form_with url: admin_normalize_originator_mapping_path, method: :post do |f|
+          = form_with url: admin_update_originator_mapping_path, method: :post, data: { turbo: false } do |f|
             = f.hidden_field :variant, value: segment
-            = f.text_field :canonical, value: @mappings[segment]&.canonical, placeholder: 'Kanonischer Name', size: 40
-            = f.submit 'Speichern'
+            = f.hidden_field :row_index, value: index
+            .form-check.form-check-inline
+              = f.radio_button :mode, 'canonical', checked: mode == 'canonical', id: "mode_canonical_#{index}", class: 'form-check-input'
+              = f.label :mode, 'Kanonischer Name', value: 'canonical', for: "mode_canonical_#{index}", class: 'form-check-label'
+            .form-check.form-check-inline
+              = f.radio_button :mode, 'split', checked: mode == 'split', id: "mode_split_#{index}", class: 'form-check-input'
+              = f.label :mode, 'Aufteilung', value: 'split', for: "mode_split_#{index}", class: 'form-check-label'
+            = f.text_field :value, value: value, placeholder: 'Name oder Teile (mit ; trennen)', size: 40, id: "value_#{index}", class: 'form-control form-control-sm d-inline-block w-auto'
+            .d-flex.gap-2.mt-1
+              = f.submit 'Übernahme', name: 'prefill', value: 'original', class: 'btn btn-sm btn-outline-secondary'
+              = f.submit 'Name', name: 'prefill', value: 'name', class: 'btn btn-sm btn-outline-secondary'
+              = f.submit 'Speichern', class: 'btn btn-sm btn-primary'
         td
-          - if @mappings[segment]
-            = button_to 'Mapping löschen', admin_normalize_originator_mapping_path(variant: segment, canonical: ''), method: :post
+          - if mapping
+            = form_with url: admin_update_originator_mapping_path(variant: segment, mode: 'canonical', value: '', row_index: index), method: :post, data: { turbo: false } do
+              = submit_tag 'Mapping löschen', class: 'btn btn-sm btn-outline-danger'
+          - if split
+            = form_with url: admin_update_originator_mapping_path(variant: segment, mode: 'split', value: '', row_index: index), method: :post, data: { turbo: false } do
+              = submit_tag 'Aufteilung löschen', class: 'btn btn-sm btn-outline-danger'
