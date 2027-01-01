@@ -1,0 +1,35 @@
+h1 Einreicher normalisieren
+
+p
+  | Verschiedene Schreibweisen von Einreichern auf eine kanonische Schreibweise abbilden.
+  | Beim Speichern oder Löschen eines Mappings werden die betroffenen Papers reindiziert,
+  | damit Auswahlbox und Filter Bereinigung übernehmen.
+
+- if @mappings.any?
+  h2 Aktive Mappings
+  ul
+    - @mappings.each_value do |mapping|
+      li
+        = "#{mapping.variant} → #{mapping.canonical}"
+
+h2 Varianten
+table
+  thead
+    tr
+      th Variante
+      th Papers
+      th Kanonischer Name
+      th
+  tbody
+    - @segments.each do |segment, count|
+      tr
+        td = segment
+        td = count
+        td
+          = form_with url: admin_normalize_originator_mapping_path, method: :post do |f|
+            = f.hidden_field :variant, value: segment
+            = f.text_field :canonical, value: @mappings[segment]&.canonical, placeholder: 'Kanonischer Name', size: 40
+            = f.submit 'Speichern'
+        td
+          - if @mappings[segment]
+            = button_to 'Mapping löschen', admin_normalize_originator_mapping_path(variant: segment, canonical: ''), method: :post

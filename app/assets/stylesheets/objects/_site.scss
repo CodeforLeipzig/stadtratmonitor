@@ -33,6 +33,29 @@
       color: $primary;
     }
   }
+
+  // Unter-Tabs im Admin-Bereich
+  .admin-nav {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid $gray-300;
+
+    a {
+      color: $gray-700;
+      text-decoration: none;
+
+      &.active {
+        color: $primary;
+        font-weight: 600;
+      }
+
+      &:hover {
+        color: $primary;
+      }
+    }
+  }
 }
 
 // Sticky top area on the search page: title + search form stay visible

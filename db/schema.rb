@@ -10,11 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2015_10_10_070158) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_080517) do
   create_table "importers", force: :cascade do |t|
     t.string "url"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
+  end
+
+  create_table "originator_mappings", force: :cascade do |t|
+    t.string "variant", null: false
+    t.string "canonical", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["variant"], name: "index_originator_mappings_on_variant", unique: true
   end
 
   create_table "paper_searches", force: :cascade do |t|
@@ -49,5 +57,4 @@ ActiveRecord::Schema[7.0].define(version: 2015_10_10_070158) do
     t.datetime "updated_at", precision: nil
     t.index ["email"], name: "index_users_on_email", unique: true
   end
-
 end

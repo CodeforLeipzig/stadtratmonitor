@@ -23,6 +23,10 @@ html
               = link_to_unless_current 'Karte', geo_path
               = link_to_unless_current 'Glossar', glossary_url
               = link_to_unless_current 'Impressum', impressum_url
+              - if admin_area_available?
+                = link_to_unless_current 'Admin', admin_originator_mappings_path
+          - if controller_path.start_with?('admin/')
+            = render 'admin/nav'
         - if controller_name == 'search'
           = render 'search/form'
       - flash.each do |name, msg|
