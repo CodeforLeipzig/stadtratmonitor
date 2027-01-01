@@ -1,0 +1,35 @@
+h1 Schlagworte kuratieren
+
+p
+  | LLM-generierte Tags werden als Keyword-Feld in OpenSearch indexiert und stehen 
+  | als Facette/Filter in der Suche zur Verfügung. Hier können Schreibweisen 
+  | auf kanonische Tags abgebildet werden; betroffene Papers werden reindiziert.
+
+- if @mappings.any?
+  h2 Aktive Mappings
+  ul
+    - @mappings.each_value do |mapping|
+      li
+        = "#{mapping.variant} → #{mapping.canonical}"
+
+h2 Schlagworte
+table
+  thead
+    tr
+      th Schlagwort
+      th Papers
+      th Kanonisches Schlagwort
+      th
+  tbody
+    - @tags.each do |tag, count|
+      tr
+        td = tag
+        td = count
+        td
+          = form_with url: admin_normalize_tag_mapping_path, method: :post do |f|
+            = f.hidden_field :variant, value: tag
+            = f.text_field :canonical, value: @mappings[tag]&.canonical, placeholder: 'Kanonischer Tag', size: 30
+            = f.submit 'Speichern'
+        td
+          - if @mappings[tag]
+            = button_to 'Mapping löschen', admin_normalize_tag_mapping_path(variant: tag, canonical: ''), method: :post

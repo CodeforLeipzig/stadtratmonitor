@@ -6,6 +6,8 @@ Rails.application.routes.draw do
   namespace :admin do
     get 'originator_mappings', to: 'originator_mappings#index', as: :originator_mappings
     post 'originator_mappings/update', to: 'originator_mappings#update', as: :update_originator_mapping
+    get 'tag_mappings', to: 'tag_mappings#index', as: :tag_mappings
+    post 'tag_mappings/normalize', to: 'tag_mappings#normalize', as: :normalize_tag_mapping
     resources :originators, only: %i[index show] do
       resources :originator_attributes, only: %i[create destroy], path: 'attributes'
     end

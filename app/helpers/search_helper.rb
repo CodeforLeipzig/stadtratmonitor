@@ -28,7 +28,7 @@ module SearchHelper
 
   # RSS feed of the current search, based on the search criteria (without pagination).
   def rss_search_path(search)
-    criteria = search.attributes.slice('query', 'paper_type', 'originator', 'sort_by',
+    criteria = search.attributes.slice('query', 'paper_type', 'originator', 'tag', 'sort_by',
                                        'published_at_from', 'published_at_to').compact
     rss_path(paper_search: criteria)
   end

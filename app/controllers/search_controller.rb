@@ -49,6 +49,7 @@ class SearchController < ApplicationController
     end
     @paper_type_facets = extract_facets('paper_types')
     @originator_facets = extract_facets('originators')
+    @tag_facets = extract_facets('tags')
   end
 
   # Text excerpt around the first match of each search hit, keyed by paper id.
@@ -62,7 +63,7 @@ class SearchController < ApplicationController
   end
 
   def search_params
-    params.fetch(:paper_search, {}).permit(:query, :paper_type, :originator, :sort_by,
+    params.fetch(:paper_search, {}).permit(:query, :paper_type, :originator, :tag, :sort_by,
                                            :published_at_from, :published_at_to)
   end
 

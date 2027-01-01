@@ -1,7 +1,7 @@
 h1 Originators
 
 p
-  | Kanonische Originator-Entitäten mit Meta-Informationen, Schreibweisen
+  | Kanonische Einreichende-Entitäten mit Meta-Informationen, Schreibweisen 
   | und Kombinationen mit anderen Originators.
 
 - if @originators.any?
@@ -20,4 +20,4 @@ p
           td = originator.originator_attributes.size
           td = link_to 'Details', admin_originator_path(originator)
 - else
-  p Noch keine Originators angelegt. Schreibweisen werden über die Einreicher-Normalisierung einem Originator zugeordnet.
+  p Noch keine Originators angelegt. Schreibweisen werden über die Einreichenden-Normalisierung einem Einreichenden zugeordnet.

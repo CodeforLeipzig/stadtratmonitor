@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2027_01_01_095043) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_235300) do
   create_table "importers", force: :cascade do |t|
     t.string "url"
     t.datetime "created_at", precision: nil, null: false
@@ -71,10 +71,19 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_095043) do
     t.text "content"
     t.datetime "created_at", precision: nil
     t.datetime "updated_at", precision: nil
+    t.text "tags", default: "[]", null: false
     t.index ["body"], name: "index_papers_on_body"
     t.index ["originator"], name: "index_papers_on_originator"
     t.index ["reference", "body"], name: "index_papers_on_reference_and_body", unique: true
     t.index ["reference"], name: "index_papers_on_reference"
+  end
+
+  create_table "tag_mappings", force: :cascade do |t|
+    t.string "variant", null: false
+    t.string "canonical", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["variant"], name: "index_tag_mappings_on_variant", unique: true
   end
 
   create_table "users", force: :cascade do |t|

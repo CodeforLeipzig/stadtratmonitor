@@ -1,3 +1,4 @@
 nav.admin-nav
-  = link_to 'Einreicher normalisieren', admin_originator_mappings_path, class: ('active' if current_page?(admin_originator_mappings_path))
-  = link_to 'Originators', admin_originators_path, class: ('active' if %w[originators originator_attributes].include?(controller_name))
+  = link_to 'Einreichende normalisieren', admin_originator_mappings_path, class: ('active' if current_page?(admin_originator_mappings_path))
+  = link_to 'Einreichende', admin_originators_path, class: ('active' if %w[originators originator_attributes].include?(controller_name))
+  = link_to 'Schlagworte', admin_tag_mappings_path, class: ('active' if controller_name == 'tag_mappings')

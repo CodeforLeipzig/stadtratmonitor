@@ -65,7 +65,16 @@ class Paper < ActiveRecord::Base
       indexes :paper_type, type: :keyword, index: true
       indexes :published_at, type: :date, index: true
       indexes :originator, type: :keyword, index: true
+      indexes :tags, type: :keyword, index: true
     end
+  end
+
+  def tags
+    JSON.parse(self[:tags].presence || '[]')
+  end
+
+  def tags=(value)
+    self[:tags] = JSON.generate(Array(value))
   end
 
   def split_originator
@@ -73,7 +82,7 @@ class Paper < ActiveRecord::Base
   end
 
   def as_indexed_json(_options = {})
-    as_json.merge(originator: split_originator)
+    as_json.merge(originator: split_originator, tags: TagMapping.apply(tags))
   end
 
   class << self

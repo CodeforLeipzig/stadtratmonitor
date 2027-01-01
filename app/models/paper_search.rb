@@ -6,9 +6,10 @@ class PaperSearch < ActiveRecord::Base
   # not persisted.
   attribute :published_at_from, :date
   attribute :published_at_to, :date
+  attribute :tag, :string
 
   def to_definition
-    options = { paper_type: paper_type, originator: originator, sort_by: sort_by,
+    options = { paper_type: paper_type, originator: originator, tag: tag, sort_by: sort_by,
                 published_at_from: published_at_from, published_at_to: published_at_to }
     PaperSearch.definition(query, options)
   end
@@ -18,6 +19,7 @@ class PaperSearch < ActiveRecord::Base
     filters = post_filter_hash(options, date_range)
     paper_types_filter = aggregation_filter(options, date_range, by: :originator)
     originators_filter = aggregation_filter(options, date_range, by: :paper_type)
+    tags_aggregation_filter = tags_filter(options, date_range)
 
     OpenSearch::DSL::Search.search do
       sort do
@@ -71,6 +73,17 @@ class PaperSearch < ActiveRecord::Base
           end
         end
       end
+
+      aggregation :tags do
+        filter tags_aggregation_filter do
+          aggregation :tags do
+            terms do
+              field 'tags'
+              size 200
+            end
+          end
+        end
+      end
     end.to_hash.merge(track_total_hits: true)
   end
 
@@ -97,11 +110,25 @@ class PaperSearch < ActiveRecord::Base
     if options[:originator].present?
       bool.must { term originator: options[:originator] }
     end
+    if options[:tag].present?
+      bool.must { term tags: options[:tag] }
+    end
     bool.must { range published_at: date_range } if date_range.present?
-    unless options[:paper_type].present? || options[:originator].present? || date_range.present?
+    unless options[:paper_type].present? || options[:originator].present? || options[:tag].present? || date_range.present?
       bool.must { match_all }
     end
     bool.to_hash
+  end
+
+  # Filter for the tag facet: respects the other active filters and the date
+  # range, but not the tag filter itself (so other tags stay selectable).
+  def self.tags_filter(options, date_range)
+    filter = OpenSearch::DSL::Search::Filters::Bool.new
+    filter.must { match_all }
+    filter.must { term paper_type: options[:paper_type] } if options[:paper_type].present?
+    filter.must { term originator: options[:originator] } if options[:originator].present?
+    filter.must { range published_at: date_range } if date_range.present?
+    filter.to_hash
   end
 
   # Filter for a facet aggregation: always respects the date range and the

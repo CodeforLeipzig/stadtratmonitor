@@ -35,6 +35,8 @@ Metrics/CyclomaticComplexity:
 # Configuration parameters: CountComments, ExcludedMethods.
 Metrics/MethodLength:
   Max: 57
+  Exclude:
+    - 'app/models/paper_search.rb'
 
 # Offense count: 1
 Metrics/PerceivedComplexity:
@@ -71,3 +73,9 @@ Style/MultilineTernaryOperator:
 # URISchemes: http, https
 Layout/LineLength:
   Max: 148
+
+# OpenSearch-DSL-Modelle sind bewusst lang.
+Metrics/ClassLength:
+  Exclude:
+    - 'app/models/paper.rb'
+    - 'app/models/paper_search.rb'
