@@ -41,4 +41,31 @@ namespace :tags do
       puts "#{paper.reference}: Fehler: #{e.message}"
     end
   end
+
+  desc 'Übernimmt Tags aus einer JSONL-Datei (volf/tags, z.B. von pdf_tags.py) ' \
+       'in die Papers und indiziert sie neu. FILE=<pfad-zur-jsonl>.'
+  task apply: :environment do
+    file = ENV['FILE'] or abort 'Bitte FILE=<pfad-zur-jsonl> setzen.'
+    papers_by_volf = Paper.pluck(:id, :url).to_h do |id, url|
+      [url[/VOLFDNR=(\d+)/, 1], id]
+    end
+
+    File.foreach(file) do |line|
+      entry = JSON.parse(line)
+      if entry['error']
+        puts "#{entry['volf']}: übersprungen (#{entry['error']})"
+        next
+      end
+      paper_id = papers_by_volf[entry['volf']]
+      unless paper_id
+        puts "#{entry['volf']}: kein Paper gefunden, übersprungen"
+        next
+      end
+      paper = Paper.find(paper_id)
+      paper.update!(tags: entry['tags'])
+      puts "#{paper.reference}: #{entry['tags'].join(', ')}"
+    rescue StandardError => e
+      puts "#{entry['volf']}: Fehler: #{e.message}"
+    end
+  end
 end
